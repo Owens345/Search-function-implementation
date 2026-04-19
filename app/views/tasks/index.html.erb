@@ -1,6 +1,45 @@
-<p id="notice"><%= notice %></p>
-
 <h1>Tasks</h1>
+
+<%= search_form_for @q do |f| %>
+
+  <div>
+    <label>キーワード</label><br>
+    <%= f.search_field :title_or_description_cont %>
+  </div>
+
+  <br>
+
+  <div>
+    <label>期間</label><br>
+    <%= f.date_field :deadline_gteq %> 〜 <%= f.date_field :deadline_lteq %>
+  </div>
+
+  <br>
+
+  <div>
+    <label>ステータス</label><br>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <span style="display: inline-flex; align-items: center; gap: 4px;">
+        <%= f.radio_button :status_eq, '', checked: params.dig(:q, :status_eq).blank? %>
+        <label for="q_status_eq_">指定なし</label>
+      </span>
+      <span style="display: inline-flex; align-items: center; gap: 4px;">
+        <%= f.radio_button :status_eq, 0 %>
+        <label for="q_status_eq_0">todo</label>
+      </span>
+      <span style="display: inline-flex; align-items: center; gap: 4px;">
+        <%= f.radio_button :status_eq, 1 %>
+        <label for="q_status_eq_1">doing</label>
+      </span>
+      <span style="display: inline-flex; align-items: center; gap: 4px;">
+        <%= f.radio_button :status_eq, 2 %>
+        <label for="q_status_eq_2">done</label>
+      </span>
+      <%= f.submit 'Search' %>
+    </div>
+  </div>
+
+<% end %>
 
 <table>
   <thead>
@@ -8,7 +47,7 @@
       <th>Title</th>
       <th>Description</th>
       <th>Status</th>
-      <th>Deadline</th>
+      <th><%= sort_link(@q, :deadline, 'Deadline') %></th>
       <th colspan="3"></th>
     </tr>
   </thead>
@@ -19,9 +58,9 @@
         <td><%= task.title %></td>
         <td><%= task.description %></td>
         <td><%= task.status %></td>
-        <td><%= task.deadline.strftime("%Y-%m-%d %H:%M") %></td>
-        <td><%= link_to 'Show', task %></td>
-        <td><%= link_to 'Edit', edit_task_path(task) %></td>
+        <td><%= task.deadline %></td>
+        <td><%= link_to 'Show',    task %></td>
+        <td><%= link_to 'Edit',    edit_task_path(task) %></td>
         <td><%= link_to 'Destroy', task, method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
     <% end %>
@@ -29,5 +68,4 @@
 </table>
 
 <br>
-
 <%= link_to 'New Task', new_task_path %>
