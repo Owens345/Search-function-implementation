@@ -4,6 +4,7 @@ class TasksController < ApplicationController
   # GET /tasks
   def index
     @q = Task.ransack(params[:q])
+    @q.sorts = 'deadline asc' if @q.sorts.empty?
     @tasks = @q.result(distinct: true)
   end
 
